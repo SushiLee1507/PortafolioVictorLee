@@ -22,7 +22,6 @@ npm run build            # revisa tipos y contenido, y genera dist/
 ```md
 ---
 title: Nombre del proyecto
-summary: Qué hace, en una frase (máximo 160 caracteres).
 date: 2026-12-22
 stack: [Astro, TypeScript]
 featured: true
@@ -31,15 +30,9 @@ coverAlt: Qué se ve en la portada, para lectores de pantalla.
 demo: https://ejemplo.com
 repo: https://github.com/usuario/repo
 ---
-
-## Problema
-## Mi aporte
-## Decisiones técnicas
-## Resultado
-## Qué aprendí
 ```
 
-`demo` y `repo` son opcionales. No hay que tocar código. Si falta un campo o tiene un formato incorrecto, `npm run build` falla y dice cuál es.
+La tarjeta completa enlaza a `demo` y, si no hay, a `repo`; ambos son opcionales. No hay que tocar código. Si falta un campo o tiene un formato incorrecto, `npm run build` falla y dice cuál es.
 Primero salen los proyectos con `featured: true` y, dentro de cada grupo, los más recientes.
 
 ## Dónde cambiar cada cosa
@@ -58,7 +51,3 @@ Reemplaza `public/cv/victor-lee-es.pdf`. El archivo es público: quita antes tel
 ## Publicar en Vercel
 
 Sube el repositorio a GitHub, entra a Vercel, elige **Add New > Project** e importa el repositorio. Vercel reconoce Astro solo.
-
-## Pendientes
-
-Busca la palabra `PENDIENTE` en `src/`.

@@ -12,6 +12,8 @@ export const es = {
   inicio: 'Inicio',
   hrefInicio: '/es',
   saltar: 'Saltar al contenido',
+  verProyecto: 'Ver proyecto',
+  verCodigo: 'Ver código',
   descargarCV: 'Descargar CV',
   cvPendiente: 'CV (PENDIENTE)',
 } as const;

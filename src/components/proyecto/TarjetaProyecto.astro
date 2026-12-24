@@ -1,30 +1,43 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { es as t } from '@/i18n/es';
 interface Props { proyecto: CollectionEntry<'proyectos'>; prioridad?: boolean }
 const { proyecto, prioridad = false } = Astro.props;
-const { title, summary, stack, repo, cover, coverAlt } = proyecto.data;
+const { title, stack, cover, coverAlt, demo, repo } = proyecto.data;
+// Toda la tarjeta es un solo enlace: a la demo si existe y, si no, al código.
+const destino = demo ?? repo;
+const Etiqueta = destino ? 'a' : 'div';
 ---
-<!-- Paso siguiente: la tarjeta será un enlace a la página del proyecto. -->
-<article>
-  <div class="tapa border-(length:--trazo) border-negro bg-acento">
+<Etiqueta class="tarjeta block border-(length:--trazo) border-negro bg-negro text-blanco" href={destino}>
+  <div class="tapa bg-acento">
     <Image src={cover} alt={coverAlt} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} class="size-full object-cover" />
   </div>
-  <h2 class="mt-4 mb-1.5 font-titular text-[clamp(2.1rem,4.4vw,4.1rem)] leading-[1.05]">{title}</h2>
-  <p class="max-w-[60ch]">{summary}</p>
-  {stack.length > 0 && <p class="mt-1 font-semibold">{stack.join(', ')}</p>}
-  {repo && <a class="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={repo}>Ver código<span class="sr-only"> de {title}</span></a>}
-</article>
+  <div class="rotulo flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-(length:--trazo) border-negro px-4 py-3 min-[56rem]:px-6 min-[56rem]:py-4">
+    <h2 class="font-titular text-[clamp(1.75rem,3.2vw,3rem)] leading-tight">{title}</h2>
+    <p class="flex items-center gap-3 font-bold">
+      {stack.length > 0 && <span class="font-medium">{stack.join(', ')}</span>}
+      {destino && <span class="flex-none underline underline-offset-4">{demo ? t.verProyecto : t.verCodigo}</span>}
+    </p>
+  </div>
+</Etiqueta>
 <style>
   .tapa { overflow: hidden; aspect-ratio: 2 / 1; }
+  .tapa :global(img) { transition: scale var(--t-gesto) var(--ease-muelle); }
+  .rotulo { transition: background-color var(--t-toque), color var(--t-toque); }
+  .tarjeta { transition: transform var(--t-gesto) var(--ease-muelle); }
+  a.tarjeta:active { transform: scale(.98); }
+  a.tarjeta:is(:active, :focus-visible) .rotulo { background: var(--color-acento); color: var(--color-negro); }
+  @media (hover: hover) {
+    a.tarjeta:hover .rotulo { background: var(--color-acento); color: var(--color-negro); }
+    a.tarjeta:hover .tapa :global(img) { scale: 1.05; }
+  }
   @media (min-width: 56rem) {
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
-        .tapa { animation: recortar linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
         .tapa :global(img) { animation: acercar linear both; animation-timeline: view(); }
       }
     }
   }
-  @keyframes recortar { from { clip-path: inset(18% 9%); } to { clip-path: inset(0); } }
   @keyframes acercar { from { transform: scale(1.2); } to { transform: scale(1); } }
 </style>
