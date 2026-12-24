@@ -22,6 +22,7 @@ npm run build            # revisa tipos y contenido, y genera dist/
 ```md
 ---
 title: Nombre del proyecto
+summary: Qué hace, en una frase corta (máximo 80 caracteres).
 date: 2026-12-22
 stack: [Astro, TypeScript]
 featured: true

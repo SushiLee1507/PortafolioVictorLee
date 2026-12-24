@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { es as t } from '@/i18n/es';
 interface Props { proyecto: CollectionEntry<'proyectos'>; prioridad?: boolean }
 const { proyecto, prioridad = false } = Astro.props;
-const { title, stack, cover, coverAlt, demo, repo } = proyecto.data;
+const { title, summary, stack, cover, coverAlt, demo, repo } = proyecto.data;
 // Toda la tarjeta es un solo enlace: a la demo si existe y, si no, al código.
 const destino = demo ?? repo;
 const Etiqueta = destino ? 'a' : 'div';
@@ -14,7 +14,10 @@ const Etiqueta = destino ? 'a' : 'div';
     <Image src={cover} alt={coverAlt} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} class="size-full object-cover" />
   </div>
   <div class="rotulo flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-(length:--trazo) border-negro px-4 py-3 min-[56rem]:px-6 min-[56rem]:py-4">
-    <h2 class="font-titular text-[clamp(1.75rem,3.2vw,3rem)] leading-tight">{title}</h2>
+    <div>
+      <h2 class="font-titular text-[clamp(1.75rem,3.2vw,3rem)] leading-tight">{title}</h2>
+      <p>{summary}</p>
+    </div>
     <p class="flex items-center gap-3 font-bold">
       {stack.length > 0 && <span class="font-medium">{stack.join(', ')}</span>}
       {destino && <span class="flex-none underline underline-offset-4">{demo ? t.verProyecto : t.verCodigo}</span>}

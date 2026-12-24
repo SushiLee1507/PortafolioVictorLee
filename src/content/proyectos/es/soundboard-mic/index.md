@@ -1,5 +1,6 @@
 ---
 title: Soundboard Mic
+summary: Reproduce audios por tu micrófono en Discord y juegos.
 date: 2026-10-02
 stack: [Python]
 featured: true

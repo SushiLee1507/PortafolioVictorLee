@@ -1,5 +1,6 @@
 ---
 title: Universidad Social
+summary: Portal web para estudiantes y profesores, hecho en equipo.
 date: 2026-10-18
 stack: [HTML, CSS, JavaScript]
 featured: true

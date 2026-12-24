@@ -12,6 +12,7 @@ const proyectos = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      summary: z.string().max(80), // una frase corta
       date: z.coerce.date(),
       stack: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
