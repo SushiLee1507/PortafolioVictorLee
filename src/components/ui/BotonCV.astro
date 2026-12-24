@@ -1,0 +1,14 @@
+---
+import { es as t } from '@/i18n/es';
+import { sitio } from '@/lib/sitio';
+---
+<a href={sitio.cv ?? '/es/contacto'} download={sitio.cv ? '' : undefined}
+  class="cv inline-flex min-h-12 items-center gap-2.5 bg-negro px-4.5 font-bold text-blanco">
+  <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 1v11M5 8l5 5 5-5M2 18h16" /></svg>
+  {sitio.cv ? t.descargarCV : t.cvPendiente}
+</a>
+<style>
+  .cv { transition: transform var(--t-gesto) var(--ease-muelle); }
+  .cv:active { transform: scale(.95); }
+  @media (hover: hover) { .cv:hover:not(:active) { transform: translateY(-4px); } }
+</style>

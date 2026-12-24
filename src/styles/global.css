@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './transiciones.css';
+
+@layer base {
+  html { background: var(--color-blanco); color: var(--color-negro); }
+  body { font: 1.0625rem/1.55 var(--font-texto); overflow-x: clip; }
+  svg { display: block; }
+  :focus-visible { outline: 4px solid var(--color-foco); outline-offset: 3px; }
+}
+
+@utility fondo-patron {
+  background: var(--color-acento) var(--patron-codigo);
+}

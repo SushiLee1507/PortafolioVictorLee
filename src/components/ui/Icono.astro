@@ -1,0 +1,28 @@
+---
+import type { Seccion } from '@/i18n/es';
+interface Props { nombre: Seccion; class?: string }
+const { nombre, class: clase } = Astro.props;
+---
+<!-- Tres colores por variable, para invertirlos cuando la palabra está activa -->
+<svg class:list={['icono', clase]} viewBox="0 0 100 100" aria-hidden="true">
+  <rect width="100" height="100" fill="var(--i-fondo, var(--color-negro))" />
+  {nombre === 'proyectos' && (
+    <g>
+      <path d="M18 26h64v46H18z" fill="var(--i-forma, var(--color-acento))" />
+      <path d="M18 26h64v12H18z" fill="var(--i-luz, var(--color-blanco))" />
+      <path d="M40 47l-9 8 9 8M60 47l9 8-9 8" fill="none" stroke="var(--i-fondo, var(--color-negro))" stroke-width="5" />
+    </g>
+  )}
+  {nombre === 'sobre' && (
+    <g>
+      <circle cx="50" cy="36" r="16" fill="var(--i-luz, var(--color-blanco))" />
+      <path d="M20 82q0-26 30-26t30 26z" fill="var(--i-forma, var(--color-acento))" />
+    </g>
+  )}
+  {nombre === 'contacto' && (
+    <g>
+      <path d="M16 28h68v46H16z" fill="var(--i-forma, var(--color-acento))" />
+      <path d="M16 28l34 27 34-27" fill="none" stroke="var(--i-fondo, var(--color-negro))" stroke-width="6" />
+    </g>
+  )}
+</svg>

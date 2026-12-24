@@ -1,0 +1,64 @@
+---
+import Palabra from '@/components/ui/Palabra.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { es as t } from '@/i18n/es';
+---
+<nav aria-label={t.navPrincipal}>
+  <ul>
+    {t.menu.map(({ id, texto, href }, i) => (
+      <li style={`--i:${i}`}>
+        <a href={href} data-id={id}>
+          <span class="sr-only">{texto}</span>
+          <Icono nombre={id} />
+          <span class="palabra" style={`view-transition-name:palabra-${id}`}><Palabra texto={texto} /></span>
+          <svg class="flecha" viewBox="0 0 150 100" fill="currentColor" aria-hidden="true"><path d="M0 28h72V0l78 50-78 50V72H0z" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  /* Las tres palabras se reparten una altura fija. --f1, --f2 y --f3 son su parte y siempre suman 3.
+     Al activar una palabra solo cambian esas partes; lo que se anima es transform. */
+  ul {
+    --alto: min(46svh, 26rem); --hueco: .85rem; --icono: 2.75rem; --flecha: 1.75rem;
+    --f1: 1.1; --f2: 1.05; --f3: .85;
+    --u: calc((var(--alto) - 2 * var(--hueco)) / 3);
+    position: relative; height: var(--alto);
+  }
+  li:nth-child(1) { --f: var(--f1); --y: 0px; }
+  li:nth-child(2) { --f: var(--f2); --y: calc(var(--u) * var(--f1) + var(--hueco)); }
+  li:nth-child(3) { --f: var(--f3); --y: calc(var(--u) * (var(--f1) + var(--f2)) + 2 * var(--hueco)); }
+
+  a { position: absolute; inset: 0 0 auto; height: calc(var(--u) * var(--f)); transform: translateY(var(--y)); transition: transform var(--t-escena) var(--ease-muelle); -webkit-tap-highlight-color: transparent; }
+  .palabra { view-transition-class: palabra; position: absolute; top: 0; left: calc(var(--icono) + 1rem); right: calc(var(--flecha) + 1rem); height: var(--u); transform-origin: 0 0; transform: scaleY(var(--f)); transition: transform var(--t-escena) var(--ease-muelle), color var(--t-toque); }
+  .palabra :global(svg) { width: 100%; height: 100%; animation: estirar var(--t-escena) var(--ease-muelle) calc(120ms + var(--i) * 110ms) both; transform-origin: 0 0; }
+  :global(.sin-entrada) .palabra :global(svg) { animation: none; }
+  a :global(.icono), .flecha { position: absolute; top: 50%; translate: 0 -50%; transition: transform var(--t-gesto) var(--ease-muelle); }
+  a :global(.icono) { left: 0; width: var(--icono); height: var(--icono); }
+  .flecha { right: 0; width: var(--flecha); }
+
+  @media (min-width: 56rem) {
+    ul { --alto: min(60svh, 36vw, 32rem); --hueco: 1.8vw; --icono: 4.75rem; --flecha: 3.25rem; }
+    .palabra { left: calc(var(--icono) + 1.75rem); right: calc(var(--flecha) + 1.75rem); }
+  }
+
+  /* Toque y teclado, en cualquier dispositivo */
+  ul:has(li:nth-child(1) a:is(:active, :focus-visible)) { --f1: 1.4; --f2: .8; --f3: .8; }
+  ul:has(li:nth-child(2) a:is(:active, :focus-visible)) { --f1: .8; --f2: 1.4; --f3: .8; }
+  ul:has(li:nth-child(3) a:is(:active, :focus-visible)) { --f1: .8; --f2: .8; --f3: 1.4; }
+  a:is(:active, :focus-visible) { --i-fondo: var(--color-blanco); --i-forma: var(--color-negro); --i-luz: var(--color-negro); }
+  a:is(:active, :focus-visible) .palabra { color: var(--color-blanco); }
+  a:active .palabra { transition-duration: var(--t-gesto), 0s; }
+
+  /* Hover, solo donde existe un puntero real */
+  @media (hover: hover) {
+    ul:has(li:nth-child(1) a:hover) { --f1: 1.4; --f2: .8; --f3: .8; }
+    ul:has(li:nth-child(2) a:hover) { --f1: .8; --f2: 1.4; --f3: .8; }
+    ul:has(li:nth-child(3) a:hover) { --f1: .8; --f2: .8; --f3: 1.4; }
+    a:hover { --i-fondo: var(--color-blanco); --i-forma: var(--color-negro); --i-luz: var(--color-negro); }
+    a:hover .palabra { color: var(--color-blanco); }
+    a:hover :global(.icono) { transform: rotate(-7deg) scale(1.14); }
+    a:hover .flecha { transform: translateX(10px); }
+  }
+</style>

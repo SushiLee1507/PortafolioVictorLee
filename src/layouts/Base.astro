@@ -1,0 +1,34 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/archivo/wght.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import '@/styles/global.css';
+import { es as t } from '@/i18n/es';
+interface Props { titulo?: string; descripcion?: string }
+const { titulo, descripcion = `Portafolio de ${t.nombre}. ${t.intro}` } = Astro.props;
+const completo = titulo ? `${titulo} | ${t.nombre}` : `${t.nombre}, ingeniería de software`;
+const canonica = new URL(Astro.url.pathname.replace(/\/$/, ''), Astro.site);
+---
+<!doctype html>
+<html lang={t.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- En el HTML, no en el CSS externo: el navegador debe conocerla antes del primer pintado. -->
+    <style is:inline>@view-transition { navigation: auto; }</style>
+    <title>{completo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta property="og:title" content={completo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="es_PA" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <!-- Si llegamos con una transición, la portada no repite su entrada. Sin JavaScript, solo se repite. -->
+    <script is:inline>addEventListener('pagereveal', (e) => { if (e.viewTransition) document.documentElement.classList.add('sin-entrada'); });</script>
+  </head>
+  <body><slot /></body>
+</html>

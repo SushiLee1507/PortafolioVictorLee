@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { proyecto: CollectionEntry<'proyectos'>; prioridad?: boolean }
+const { proyecto, prioridad = false } = Astro.props;
+const { title, summary, stack, repo, cover, coverAlt } = proyecto.data;
+---
+<!-- Paso siguiente: la tarjeta será un enlace a la página del proyecto. -->
+<article>
+  <div class="tapa border-(length:--trazo) border-negro bg-acento">
+    <Image src={cover} alt={coverAlt} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} class="size-full object-cover" />
+  </div>
+  <h2 class="mt-4 mb-1.5 font-titular text-[clamp(2.1rem,4.4vw,4.1rem)] leading-[1.05]">{title}</h2>
+  <p class="max-w-[60ch]">{summary}</p>
+  {stack.length > 0 && <p class="mt-1 font-semibold">{stack.join(', ')}</p>}
+  {repo && <a class="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={repo}>Ver código<span class="sr-only"> de {title}</span></a>}
+</article>
+<style>
+  .tapa { overflow: hidden; aspect-ratio: 2 / 1; }
+  @media (min-width: 56rem) {
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .tapa { animation: recortar linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+        .tapa :global(img) { animation: acercar linear both; animation-timeline: view(); }
+      }
+    }
+  }
+  @keyframes recortar { from { clip-path: inset(18% 9%); } to { clip-path: inset(0); } }
+  @keyframes acercar { from { transform: scale(1.2); } to { transform: scale(1); } }
+</style>

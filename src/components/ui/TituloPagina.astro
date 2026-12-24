@@ -1,0 +1,29 @@
+---
+import type { Seccion } from '@/i18n/es';
+import Palabra from './Palabra.astro';
+import Icono from './Icono.astro';
+interface Props { id: Seccion; texto: string }
+const { id, texto } = Astro.props;
+---
+<header class="fondo-patron overflow-hidden border-b-(length:--trazo) border-negro px-margen py-8 min-[56rem]:pl-[calc(3rem+var(--spacing-margen))]">
+  <h1 class="flex items-end justify-between gap-10">
+    <span class="sr-only">{texto}</span>
+    <span class="palabra" style={`view-transition-name:palabra-${id}`}><Palabra texto={texto} /></span>
+    <Icono nombre={id} class="hidden h-[19svh] w-[19svh] flex-none min-[56rem]:block" />
+  </h1>
+</header>
+<style>
+  .palabra { view-transition-class: palabra; display: block; width: 100%; }
+  .palabra :global(svg) { width: 100%; height: 14svh; transform-origin: 0 100%; }
+  @media (min-width: 56rem) {
+    .palabra { width: 58%; }
+    .palabra :global(svg) { height: 22svh; }
+    /* El título se aplasta según el avance del scroll; el scroll en sí no se toca. */
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .palabra :global(svg) { animation: comprimir linear both; animation-timeline: scroll(); animation-range: 0 30svh; }
+      }
+    }
+  }
+  @keyframes comprimir { to { transform: scaleY(.22); } }
+</style>

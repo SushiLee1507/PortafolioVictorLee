@@ -1,0 +1,36 @@
+/* Única fuente de verdad del diseño. Tailwind crea utilidades a partir de estos nombres. */
+@theme static {
+  /* Color */
+  --color-*: initial;
+  --color-negro: #000;
+  --color-blanco: #fff;
+  --color-acento: #ff5a1f;        /* fondo; el texto encima va en negro */
+  --color-acento-fondo: #e8420a;  /* solo para los patrones */
+  --color-pendiente: #ffe9a8;
+  --color-foco: #0a58ff;
+
+  /* Tipografía */
+  --font-titular: Anton, Impact, sans-serif;
+  --font-texto: 'Archivo Variable', Arial, sans-serif;
+
+  /* Espacio */
+  --spacing: 0.25rem;
+  --spacing-margen: clamp(1.25rem, 4vw, 4rem);
+
+  /* Movimiento: 3 curvas */
+  --ease-muelle: linear(0, .35 9%, .86 20%, 1.09 30%, 1.13 37%, 1.05 52%, .985 68%, 1); /* piezas que se estiran */
+  --ease-corte: cubic-bezier(.76, 0, .18, 1);   /* cambios de plano */
+  --ease-suave: cubic-bezier(.2, .7, .2, 1);    /* opacidad y detalles */
+}
+
+:root {
+  --trazo: 6px; /* grosor de las líneas negras */
+
+  /* Movimiento: 3 duraciones */
+  --t-toque: 140ms;
+  --t-gesto: 420ms;
+  --t-escena: 720ms;
+
+  /* Patrón de símbolos de código. Un SVG en data URI no lee variables: su color repite --color-acento-fondo. */
+  --patron-codigo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' fill='none' stroke='%23e8420a' stroke-width='4'%3E%3Cpath d='M22 12v20M12 22h20M96 12q-8 0-8 6t-6 5q6 0 6 5t8 6M112 12q8 0 8 6t6 5q-6 0-6 5t-8 6M14 80l-8 9 8 9M30 80l8 9-8 9M94 78h20v20H94z'/%3E%3Ccircle cx='60' cy='56' r='4' fill='%23e8420a'/%3E%3Ccircle cx='60' cy='120' r='7'/%3E%3C/svg%3E");
+}

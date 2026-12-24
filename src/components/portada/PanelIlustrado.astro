@@ -1,0 +1,23 @@
+---
+import Escena from '@/components/ilustraciones/Escena.astro';
+import { es as t } from '@/i18n/es';
+---
+<div class="panel border-negro bg-blanco" aria-hidden="true">
+  {t.menu.map(({ id }) => <Escena nombre={id} />)}
+</div>
+<style>
+  .panel { position: relative; overflow: hidden; border-block-width: var(--trazo); }
+  .panel :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Celular: una sola escena fija */
+  .panel :global(svg:not(.escena-proyectos)) { display: none; }
+
+  @media (min-width: 56rem) {
+    .panel { border-block-width: 0; border-left-width: var(--trazo); animation: entrar-panel var(--t-escena) var(--ease-corte) 150ms both; }
+    :global(.sin-entrada) .panel { animation: none; }
+    .panel :global(svg:not(.escena-proyectos)) { display: block; clip-path: inset(100% 0 0); transition: clip-path var(--t-gesto) var(--ease-corte); }
+    /* La escena sigue a la palabra activa. El selector mira toda la portada, por eso es global. */
+    :global(.portada:has(a[data-id='sobre']:is(:hover, :focus-visible)) .escena-sobre),
+    :global(.portada:has(a[data-id='contacto']:is(:hover, :focus-visible)) .escena-contacto) { clip-path: inset(0) !important; }
+  }
+  @keyframes entrar-panel { from { transform: translateX(100%); } }
+</style>

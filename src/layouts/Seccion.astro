@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import BotonInicio from '@/components/ui/BotonInicio.astro';
+import TituloPagina from '@/components/ui/TituloPagina.astro';
+import { es as t, type Seccion } from '@/i18n/es';
+interface Props { id: Seccion; descripcion?: string }
+const { id, descripcion } = Astro.props;
+const { texto } = t.menu.find((m) => m.id === id)!;
+---
+<Base titulo={texto} descripcion={descripcion}>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-16 focus:z-30 focus:bg-blanco focus:p-3">{t.saltar}</a>
+  <BotonInicio />
+  <main>
+    <TituloPagina id={id} texto={texto} />
+    <div id="contenido" tabindex="-1" class="px-margen pt-10 pb-28 min-[56rem]:pl-[calc(3rem+var(--spacing-margen))]"><slot /></div>
+  </main>
+</Base>

@@ -1,0 +1,15 @@
+---
+import { trazarTexto } from '@/lib/letras';
+interface Props { texto: string; vertical?: boolean; class?: string }
+const { texto, vertical = false, class: clase } = Astro.props;
+const { letras, caja, ancho, alto } = trazarTexto(texto);
+// En vertical, rotar -90° convierte (x, y) en (y, -x).
+const viewBox = vertical
+  ? `${caja.y1} ${-caja.x2} ${alto} ${ancho}`
+  : `${caja.x1} ${caja.y1} ${ancho} ${alto}`;
+---
+<svg class={clase} viewBox={viewBox.replace(/\d+\.\d+/g, (n) => (+n).toFixed(1))} preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+  <g transform={vertical ? 'rotate(-90)' : undefined}>
+    {letras.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+/* Transiciones nativas entre documentos: no usan JavaScript.
+   Si el navegador no las soporta, el enlace simplemente abre la página.
+   Se activan con @view-transition, que está en layouts/Base.astro. */
+
+/* Los elementos con el mismo view-transition-name en ambas páginas se transforman uno en otro. */
+::view-transition-group(*) {
+  animation-duration: var(--t-escena);
+  animation-timing-function: var(--ease-corte);
+}
+
+/* La página nueva sube como un telón sobre la anterior. */
+::view-transition-old(root) { animation: quieta var(--t-escena) both; }
+::view-transition-new(root) { animation: telon var(--t-escena) var(--ease-corte) both; }
+
+/* Palabra del menú <-> título. Es la misma palabra: se muestra solo la nueva para evitar el doble trazo. */
+::view-transition-old(.palabra), ::view-transition-new(.palabra) { width: 100%; height: 100%; object-fit: fill; animation: none; }
+::view-transition-old(.palabra) { opacity: 0; }
+/* Las que no tienen pareja se aplastan al salir y se estiran al entrar. */
+::view-transition-old(.palabra):only-child { opacity: 1; animation: aplastar var(--t-gesto) var(--ease-corte) both; }
+::view-transition-new(.palabra):only-child { animation: estirar var(--t-escena) var(--ease-muelle) both; transform-origin: 0 0; }
+
+/* Mi nombre <-> botón Inicio */
+::view-transition-old(inicio), ::view-transition-new(inicio) { width: 100%; height: 100%; object-fit: fill; }
+
+@keyframes quieta { to { opacity: 1; } }
+@keyframes telon { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes aplastar { to { transform: scaleY(0); } }
+@keyframes estirar { from { transform: scaleY(0); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes desaparecer { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*) { animation: none !important; }
+  ::view-transition-old(*) { animation: desaparecer 200ms both !important; }
+  ::view-transition-new(*) { animation: aparecer 200ms both !important; }
+}

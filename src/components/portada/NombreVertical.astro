@@ -1,0 +1,22 @@
+---
+import Palabra from '@/components/ui/Palabra.astro';
+import { es as t } from '@/i18n/es';
+---
+<h1 class="nombre bg-negro text-blanco">
+  <span class="sr-only">{t.nombre}</span>
+  <Palabra texto={t.nombre} class="ancho" />
+  <Palabra texto={t.nombre} vertical class="alto" />
+</h1>
+<style>
+  .nombre { view-transition-name: inicio; overflow: hidden; padding: 1rem var(--spacing-margen); }
+  .nombre :global(svg) { width: 100%; height: 100%; overflow: visible; }
+  .nombre :global(.alto) { display: none; }
+  @media (min-width: 56rem) {
+    .nombre { padding: 1.8vw; }
+    .nombre :global(.ancho) { display: none; }
+    .nombre :global(.alto) { display: block; }
+  }
+  /* Entrada: cada letra crece desde su base, con rebote */
+  .nombre :global(path) { transform-box: fill-box; transform-origin: 50% 100%; animation: estirar var(--t-escena) var(--ease-muelle) calc(var(--i) * 45ms) both; }
+  :global(.sin-entrada) .nombre :global(path) { animation: none; }
+</style>

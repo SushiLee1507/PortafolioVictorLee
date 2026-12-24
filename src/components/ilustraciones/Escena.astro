@@ -1,0 +1,11 @@
+---
+import type { Seccion } from '@/i18n/es';
+import { escenas } from './trazos';
+interface Props { nombre: Seccion; class?: string }
+const { nombre, class: clase } = Astro.props;
+const { defs, dibujo } = escenas[nombre];
+---
+<svg class:list={[`escena-${nombre}`, clase]} viewBox="0 0 440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs set:html={defs} />
+  <g set:html={dibujo} />
+</svg>
