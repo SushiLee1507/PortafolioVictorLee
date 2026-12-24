@@ -16,7 +16,7 @@ npm run build            # revisa tipos y contenido, y genera dist/
 ## Agregar un proyecto
 
 1. Crea una carpeta en `src/content/proyectos/es/`. Su nombre será la dirección: `mi-proyecto`.
-2. Pon dentro la portada (JPG, PNG, WebP o SVG, en proporción 2:1).
+2. Pon dentro la portada (una captura en JPG, PNG o WebP, en proporción 2:1 y de 1280 px de ancho o más).
 3. Crea `index.md`:
 
 ```md

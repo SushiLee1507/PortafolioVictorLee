@@ -4,7 +4,7 @@ summary: Reproduce audios por tu micrófono en Discord y juegos.
 date: 2026-10-02
 stack: [Python]
 featured: true
-cover: ./portada.svg
-coverAlt: Ilustración de una ventana con una onda de audio junto a un tablero de botones.
+cover: ./portada.png
+coverAlt: Ventana de Soundboard Mic con selección de micrófono, controles de volumen y lista de audios.
 repo: https://github.com/SushiLee1507/MicrofonoAudios
 ---

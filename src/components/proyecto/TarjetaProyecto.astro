@@ -10,8 +10,8 @@ const destino = demo ?? repo;
 const Etiqueta = destino ? 'a' : 'div';
 ---
 <Etiqueta class="tarjeta block border-(length:--trazo) border-negro bg-negro text-blanco" href={destino}>
-  <div class="tapa bg-acento">
-    <Image src={cover} alt={coverAlt} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} class="size-full object-cover" />
+  <div class="tapa fondo-patron">
+    <Image src={cover} alt={coverAlt} widths={[480, 860, 1280]} sizes={prioridad ? "(min-width: 56rem) 78vw, 80vw" : "(min-width: 56rem) 38vw, 80vw"} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} class="captura" />
   </div>
   <div class="rotulo flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-(length:--trazo) border-negro px-4 py-3 min-[56rem]:px-6 min-[56rem]:py-4">
     <div>
@@ -25,7 +25,9 @@ const Etiqueta = destino ? 'a' : 'div';
   </div>
 </Etiqueta>
 <style>
-  .tapa { overflow: hidden; aspect-ratio: 2 / 1; }
+  /* La captura asoma desde abajo sobre el patrón. Con estos márgenes su hueco también mide 2:1. */
+  .tapa { overflow: hidden; aspect-ratio: 2 / 1; padding: 7% 7% 0; }
+  .captura { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; outline: var(--trazo) solid var(--color-negro); box-shadow: 14px 14px 0 var(--trazo) var(--color-negro); transform-origin: 50% 100%; }
   .tapa :global(img) { transition: scale var(--t-gesto) var(--ease-muelle); }
   .rotulo { transition: background-color var(--t-toque), color var(--t-toque); }
   .tarjeta { transition: transform var(--t-gesto) var(--ease-muelle); }
@@ -42,5 +44,5 @@ const Etiqueta = destino ? 'a' : 'div';
       }
     }
   }
-  @keyframes acercar { from { transform: scale(1.2); } to { transform: scale(1); } }
+  @keyframes acercar { from { transform: translateY(9%); } 40%, to { transform: none; } }
 </style>
