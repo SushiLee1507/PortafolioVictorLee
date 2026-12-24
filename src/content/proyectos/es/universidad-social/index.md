@@ -6,5 +6,6 @@ stack: [HTML, CSS, JavaScript]
 featured: true
 cover: ./portada.png
 coverAlt: Panel del estudiante en Universidad Social con materias, créditos, índice académico y mensajes.
+demo: https://sushilee1507.github.io/MantenimientoYPruebas/
 repo: https://github.com/SushiLee1507/MantenimientoYPruebas
 ---

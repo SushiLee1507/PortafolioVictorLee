@@ -33,7 +33,7 @@ repo: https://github.com/usuario/repo
 ---
 ```
 
-La tarjeta completa enlaza a `demo` y, si no hay, a `repo`; ambos son opcionales. No hay que tocar código. Si falta un campo o tiene un formato incorrecto, `npm run build` falla y dice cuál es.
+La tarjeta completa abre `demo` y, si no hay, `repo`; ambos son opcionales. No hay que tocar código. Si falta un campo o tiene un formato incorrecto, `npm run build` falla y dice cuál es.
 Primero salen los proyectos con `featured: true` y, dentro de cada grupo, los más recientes.
 
 ## Dónde cambiar cada cosa
