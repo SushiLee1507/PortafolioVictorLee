@@ -7,5 +7,5 @@ featured: false
 cover: ./portada.png
 coverAlt: Dos gatitos de pixel art, una gris y uno naranja, se frotan las caras con corazones encima.
 demo: /es/gatitos
-repo: https://github.com/SushiLee1507/PortafolioVictorLee/blob/main/public/gatitos/overlay.html
+repo: https://github.com/SushiLee1507/GatitosOverlay
 ---
