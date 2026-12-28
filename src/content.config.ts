@@ -18,7 +18,7 @@ const proyectos = defineCollection({
       featured: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string(),
-      demo: z.url().optional(),
+      demo: z.union([z.url(), z.string().startsWith('/')]).optional(),
       repo: z.url().optional(),
     }),
 });
